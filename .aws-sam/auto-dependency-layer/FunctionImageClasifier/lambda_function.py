@@ -57,7 +57,7 @@ def lambda_handler(event, context):
         with open('/tmp/response.txt', 'w') as f:
             f.write(model_response)
 
-        s3function.upload_file('/tmp/response.txt', bucket_output, f'description{object_name}.txt')
+        s3function.upload_file('/tmp/response.txt', bucket_output, f'description-{object_name.replace(".jpg","")}.txt')
         return {
             'statusCode': 200,
             'body': model_response
