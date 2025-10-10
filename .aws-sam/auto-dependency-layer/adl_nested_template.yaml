@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: AWS SAM CLI Nested Stack for Auto Dependency Layer Creation
+Metadata:
+  SamCliInfo: 1.144.0
+  key: AWS SAM CLI sync command
+Outputs:
+  FunctionImageClasifier449805dcDepLayer:
+    Value:
+      Ref: FunctionImageClasifier449805dcDepLayer
+Resources:
+  FunctionImageClasifier449805dcDepLayer:
+    Metadata:
+      CreatedBy: AWS SAM CLI sync command
+    Properties:
+      CompatibleRuntimes:
+      - python3.12
+      ContentUri: C:\Users\Fabrizio Mantari\OneDrive - Universidad Nacional Mayor
+        de San Marcos\Escritorio\IDs\Proyectos web\CopyAirBNB\.aws-sam\auto-dependency-layer\FunctionImageClasifier449805dcDepLayer
+      Description: Auto created layer for dependencies of function FunctionImageClasifier
+      LayerName: copyairbnb-imageba763360-FunctionImageClasifier449805dc-DepLayer
+      RetentionPolicy: Delete
+    Type: AWS::Serverless::LayerVersion
+Transform: AWS::Serverless-2016-10-31

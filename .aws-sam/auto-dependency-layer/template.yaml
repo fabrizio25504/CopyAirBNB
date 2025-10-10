@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: "Una funci\xF3n Lambda que se activa con la subida de una imagen a S3\
+  \ y usa Bedrock para clasificarla, utilizando un rol de IAM existente.\n"
+Resources:
+  FunctionImageClasifier:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: FunctionImageClasifier
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.12
+      Architectures:
+      - x86_64
+      MemorySize: 256
+      Timeout: 30
+      Role: arn:aws:iam::994142413059:role/lambda-role-image-clasificator
+      Layers:
+      - Fn::GetAtt:
+        - AwsSamAutoDependencyLayerNestedStack
+        - Outputs.FunctionImageClasifier449805dcDepLayer
+    Metadata:
+      SamResourceId: FunctionImageClasifier
+  AwsSamAutoDependencyLayerNestedStack:
+    DeletionPolicy: Delete
+    Metadata:
+      CreatedBy: AWS SAM CLI sync command
+    Properties:
+      TemplateURL: C:\Users\Fabrizio Mantari\OneDrive - Universidad Nacional Mayor
+        de San Marcos\Escritorio\IDs\Proyectos web\CopyAirBNB\.aws-sam\auto-dependency-layer\adl_nested_template.yaml
+    Type: AWS::CloudFormation::Stack

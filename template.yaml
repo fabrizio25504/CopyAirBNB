@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Una función Lambda que se activa con la subida de una imagen a S3
+  y usa Bedrock para clasificarla, utilizando un rol de IAM existente.
+
+Resources:
+  FunctionImageClasifier:
+    Type: AWS::Serverless::Function
+    Properties:
+      # Ruta a la carpeta que contiene tu código
+      CodeUri: functionImageClasifier/
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      MemorySize: 256
+      Timeout: 30
+      # ✅ CAMBIO PRINCIPAL:
+      # Se especifica el ARN del rol existente y se eliminan las políticas inline.
+      Role: arn:aws:iam::994142413059:role/lambda-role-image-clasificator
+      # La sección 'Events' se elimina para no interferir con el trigger ya configurado.
